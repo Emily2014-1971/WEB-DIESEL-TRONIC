@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diesel Tronic J & C SAS | Motores y Repuestos</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .filter-btn.active { background-color: #ef4444; color: white; }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+
+    <header class="bg-slate-900 text-white sticky top-0 z-50 shadow-lg">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold italic tracking-tighter">DIESEL TRONIC <span class="text-red-600">J & C SAS</span></h1>
+            <nav class="hidden md:flex space-x-6">
+                <a href="#catalogo" class="hover:text-red-500 transition">Catálogo</a>
+                <a href="#servicios" class="hover:text-red-500 transition">Servicios</a>
+                <a href="#contacto" class="hover:text-red-500 transition">Contacto</a>
+            </nav>
+            <a href="https://wa.me/573000000000?text=Hola,%20vengo%20desde%20la%20web" class="bg-green-600 hover:bg-green-700 px-4 py-2 rounded-full font-bold flex items-center transition">
+                <i class="fab fa-whatsapp mr-2"></i> Ventas
+            </a>
+        </div>
+    </header>
+
+    <section class="relative h-[400px] bg-cover bg-center flex items-center" style="background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1530046339160-ce3e530c7d2f?auto=format&fit=crop&q=80&w=1000');">
+        <div class="container mx-auto px-4 text-center text-white">
+            <h2 class="text-4xl md:text-6xl font-black uppercase mb-4">Repuestos Diésel e Industriales</h2>
+            <p class="text-xl mb-8 text-gray-300">Expertos en Cummins, Caterpillar, International y más.</p>
+            <a href="#catalogo" class="bg-red-600 hover:bg-red-700 text-white px-8 py-3 rounded-md text-lg font-bold transition">VER CATÁLOGO TÉCNICO</a>
+        </div>
+    </section>
+
+    <section id="catalogo" class="py-12 bg-white">
+        <div class="container mx-auto px-4 text-center">
+            <h3 class="text-3xl font-bold mb-8">NUESTRO PORTAFOLIO</h3>
+            <div class="flex flex-wrap justify-center gap-2 mb-10" id="filter-container">
+                <button class="filter-btn active px-6 py-2 border border-red-600 rounded-full" onclick="filterSelection('all')">Todos</button>
+                <button class="filter-btn px-6 py-2 border border-red-600 rounded-full" onclick="filterSelection('cummins')">Cummins</button>
+                <button class="filter-btn px-6 py-2 border border-red-600 rounded-full" onclick="filterSelection('caterpillar')">Caterpillar</button>
+                <button class="filter-btn px-6 py-2 border border-red-600 rounded-full" onclick="filterSelection('international')">International</button>
+                <button class="filter-btn px-6 py-2 border border-red-600 rounded-full" onclick="filterSelection('isuzu')">Isuzu</button>
+                <button class="filter-btn px-6 py-2 border border-red-600 rounded-full" onclick="filterSelection('nissan')">Nissan</button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 text-left" id="product-grid">
+                </div>
+        </div>
+    </section>
+
+    <footer id="contacto" class="bg-slate-900 text-white py-12">
+        <div class="container mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div>
+                <h4 class="text-xl font-bold mb-4">DIESEL TRONIC J & C SAS</h4>
+                <p class="text-gray-400">Especialistas en motores vehiculares e industriales en Colombia. Importación y venta de repuestos originales y alternos.</p>
+            </div>
+            <div>
+                <h4 class="text-xl font-bold mb-4">Vendedores Directos</h4>
+                <ul class="text-gray-400">
+                    <li class="mb-2"><a href="https://wa.me/573001111111?text=Hola%20Asesor%201,%20cotización%20motores" class="hover:text-green-500"><i class="fab fa-whatsapp"></i> Asesor Motores: 300 111 1111</a></li>
+                    <li><a href="https://wa.me/573002222222?text=Hola%20Asesor%202,%20cotización%20cajas/bombas" class="hover:text-green-500"><i class="fab fa-whatsapp"></i> Asesor Repuestos: 300 222 2222</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-xl font-bold mb-4">Marcas Aliadas</h4>
+                <p class="text-gray-400 uppercase text-sm tracking-widest">Eaton Fuller • Spicer • Nissan • Isuzu</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const products = [
+            { brand: 'cummins', name: 'Motor Cummins ISX', specs: '15.0L | 400-600 HP | Torque: 1450-2050 lb-ft', img: 'https://via.placeholder.com/400x300?text=Cummins+ISX' },
+            { brand: 'cummins', name: 'Motor Cummins ISM', specs: '10.8L | 280-450 HP | Ideal tractocamiones', img: 'https://via.placeholder.com/400x300?text=Cummins+ISM' },
+            { brand: 'caterpillar', name: 'Caterpillar C15', specs: '15.2L | 435-625 HP | Electrónico ACERT', img: 'https://via.placeholder.com/400x300?text=CAT+C15' },
+            { brand: 'caterpillar', name: 'Caterpillar 3126', specs: '7.2L | 175-330 HP | Uso Industrial/Vehicular', img: 'https://via.placeholder.com/400x300?text=CAT+3126' },
+            { brand: 'international', name: 'Navistar DT 466', specs: '7.6L | Enfriado por agua | Diésel', img: 'https://via.placeholder.com/400x300?text=DT+466' },
+            { brand: 'isuzu', name: 'Isuzu 4HK1', specs: '5.2L | 4 Cilindros | Inyección Directa', img: 'https://via.placeholder.com/400x300?text=Isuzu+4HK1' },
+            { brand: 'nissan', name: 'Nissan TD27', specs: '2.7L | Aspiración Natural | Muy confiable', img: 'https://via.placeholder.com/400x300?text=Nissan+TD27' }
+        ];
+
+        function renderProducts(filter) {
+            const grid = document.getElementById('product-grid');
+            grid.innerHTML = '';
+            
+            const filtered = filter === 'all' ? products : products.filter(p => p.brand === filter);
+
+            filtered.forEach(p => {
+                grid.innerHTML += `
+                    <div class="bg-white border rounded-lg overflow-hidden shadow-sm hover:shadow-xl transition">
+                        <img src="${p.img}" alt="${p.name}" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <span class="text-xs font-bold text-red-600 uppercase">${p.brand}</span>
+                            <h4 class="text-xl font-bold mb-2">${p.name}</h4>
+                            <p class="text-gray-600 text-sm mb-4">${p.specs}</p>
+                            <div class="flex flex-col gap-2">
+                                <a href="https://wa.me/573000000000?text=Deseo%20información%20y%20ficha%20técnica%20del%20${encodeURIComponent(p.name)}" 
+                                   class="text-center bg-black text-white py-2 rounded font-bold hover:bg-gray-800 transition">
+                                   COTIZAR AHORA
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function filterSelection(c) {
+            renderProducts(c);
+            const btns = document.getElementsByClassName("filter-btn");
+            for (let i = 0; i < btns.length; i++) {
+                btns[i].classList.remove("active");
+                if(btns[i].innerText.toLowerCase() === c.toLowerCase() || (c==='all' && btns[i].innerText === 'Todos')) {
+                    btns[i].classList.add("active");
+                }
+            }
+        }
+
+        // Carga inicial
+        renderProducts('all');
+    </script>
+</body>
+</html>
